@@ -1,0 +1,33 @@
+{
+  "name": "CommerceIQ",
+  "dataColors": [
+    "#1B4F72",
+    "#2E86AB",
+    "#F2A541",
+    "#D64550",
+    "#3A7D44",
+    "#7D5BA6",
+    "#4ECDC4",
+    "#8D99AE"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A4A",
+  "tableAccent": "#1B4F72",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "color": {
+              "solid": {
+                "color": "#1B2A4A"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

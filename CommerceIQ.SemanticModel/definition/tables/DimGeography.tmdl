@@ -1,0 +1,57 @@
+table DimGeography
+	lineageTag: e3c70049-99e5-5b99-a23c-04ae945ee9b3
+	column GeographyKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: ebcc3de1-6f8c-5adc-91e8-4069489fb7df
+		summarizeBy: none
+		sourceColumn: GeographyKey
+		annotation SummarizationSetBy = Automatic
+	column City
+		dataType: string
+		lineageTag: 20781e0d-12ee-5155-9dea-4456fca50c83
+		summarizeBy: none
+		sourceColumn: City
+		annotation SummarizationSetBy = Automatic
+	column State
+		dataType: string
+		lineageTag: 5e742890-6f33-5ad5-8464-ea636ff85fd3
+		summarizeBy: none
+		sourceColumn: State
+		annotation SummarizationSetBy = Automatic
+	column Region
+		dataType: string
+		lineageTag: ffd7ee87-c288-5333-9849-446e8814090f
+		summarizeBy: none
+		sourceColumn: Region
+		annotation SummarizationSetBy = Automatic
+	column Country
+		dataType: string
+		lineageTag: 55321b64-9b82-57d2-84a1-c6fd88eded48
+		summarizeBy: none
+		sourceColumn: Country
+		annotation SummarizationSetBy = Automatic
+	hierarchy 'Geography Hierarchy'
+		lineageTag: 9e03dff0-c383-57bf-b69b-15f4e95e3680
+		level Country
+			lineageTag: c5bc8d09-b3e5-5c0f-996b-420942fec861
+			column: Country
+		level Region
+			lineageTag: e9cd2e96-c391-5965-9fe2-e2a239a2a494
+			column: Region
+		level State
+			lineageTag: 7df68555-547e-53bd-ae1c-c0e5c221671a
+			column: State
+		level City
+			lineageTag: 3f26c4bd-8fa5-58af-a65a-5222313e7f97
+			column: City
+	partition DimGeography = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document ( File.Contents ( DataFolder & "\dim_geography.csv" ), [ Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None ] ),
+				PromotedHeaders = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+				Typed = Table.TransformColumnTypes ( PromotedHeaders, { {"GeographyKey", Int64.Type},{"City", type text},{"State", type text},{"Region", type text},{"Country", type text} } )
+			in
+				Typed

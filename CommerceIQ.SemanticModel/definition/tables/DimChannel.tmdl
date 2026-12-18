@@ -1,0 +1,37 @@
+table DimChannel
+	lineageTag: 333fd781-234b-5b8c-a0f8-1eccfdec19bc
+	column ChannelKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 02129def-d158-5590-9526-a94e65411f15
+		summarizeBy: none
+		sourceColumn: ChannelKey
+		annotation SummarizationSetBy = Automatic
+	column ChannelName
+		dataType: string
+		lineageTag: 8b9969f4-64cd-539f-9d0b-df6f403731e1
+		summarizeBy: none
+		sourceColumn: ChannelName
+		annotation SummarizationSetBy = Automatic
+	column ChannelGroup
+		dataType: string
+		lineageTag: 96f69768-07e8-557f-9ce2-e531b414d188
+		summarizeBy: none
+		sourceColumn: ChannelGroup
+		annotation SummarizationSetBy = Automatic
+	column IsPaid
+		dataType: boolean
+		lineageTag: 8d09d4ae-df62-5288-8c25-f5c3f823d3fd
+		summarizeBy: none
+		sourceColumn: IsPaid
+		annotation SummarizationSetBy = Automatic
+	partition DimChannel = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document ( File.Contents ( DataFolder & "\dim_channel.csv" ), [ Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None ] ),
+				PromotedHeaders = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+				Typed = Table.TransformColumnTypes ( PromotedHeaders, { {"ChannelKey", Int64.Type},{"ChannelName", type text},{"ChannelGroup", type text},{"IsPaid", type logical} } )
+			in
+				Typed

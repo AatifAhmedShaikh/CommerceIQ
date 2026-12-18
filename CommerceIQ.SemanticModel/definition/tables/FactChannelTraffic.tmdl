@@ -1,0 +1,53 @@
+table FactChannelTraffic
+	lineageTag: c92cd378-69a6-5f95-a175-236b9ca6b1df
+	column MonthDateKey
+		dataType: int64
+		isHidden
+		lineageTag: b35d4efa-46b4-529d-90be-6873e1bc7db8
+		summarizeBy: none
+		sourceColumn: MonthDateKey
+		annotation SummarizationSetBy = Automatic
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: c088604d-de5b-5a3e-ba8d-773f6fe62554
+		summarizeBy: none
+		sourceColumn: ChannelKey
+		annotation SummarizationSetBy = Automatic
+	column Sessions
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 46a07c49-f404-54fd-a275-cafd68da604b
+		summarizeBy: none
+		sourceColumn: Sessions
+		annotation SummarizationSetBy = Automatic
+	column AddToCarts
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1f95797e-9c83-549c-b0ea-0bcfece0f3e5
+		summarizeBy: none
+		sourceColumn: AddToCarts
+		annotation SummarizationSetBy = Automatic
+	column Checkouts
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 3bbdd579-078b-5bd4-8b51-027f3e68d3ec
+		summarizeBy: none
+		sourceColumn: Checkouts
+		annotation SummarizationSetBy = Automatic
+	column MarketingSpend
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: dc7b7977-b069-510b-a4e6-0af93376926b
+		summarizeBy: none
+		sourceColumn: MarketingSpend
+		annotation SummarizationSetBy = Automatic
+	partition FactChannelTraffic = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document ( File.Contents ( DataFolder & "\fact_channel_traffic.csv" ), [ Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None ] ),
+				PromotedHeaders = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+				Typed = Table.TransformColumnTypes ( PromotedHeaders, { {"MonthDateKey", Int64.Type},{"ChannelKey", Int64.Type},{"Sessions", Int64.Type},{"AddToCarts", Int64.Type},{"Checkouts", Int64.Type},{"MarketingSpend", type number} } )
+			in
+				Typed

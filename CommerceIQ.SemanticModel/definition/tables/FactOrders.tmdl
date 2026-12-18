@@ -1,0 +1,322 @@
+table FactOrders
+	lineageTag: 38f6cd95-3c14-5729-9497-a540533384d9
+	/// Revenue after discounts, before returns.
+	measure 'Total Revenue' = SUM ( FactOrders[Revenue] )
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: 60491b1d-1468-57bd-ae28-50c09eb999ce
+	/// Revenue excluding returned order lines.
+	measure 'Net Revenue' = [Total Revenue] - [Returned Revenue]
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: 2cc540bb-7d3d-5af9-adb0-2c928156ac3d
+	/// Revenue on returned order lines.
+	measure 'Returned Revenue' = CALCULATE ( [Total Revenue], FactOrders[IsReturned] = TRUE () )
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: 79bcb9fc-8977-5a5e-a563-464737cdecba
+	/// Distinct orders.
+	measure Orders = DISTINCTCOUNT ( FactOrders[OrderID] )
+		formatString: #,##0
+		displayFolder: Orders
+		lineageTag: 13d3d9da-2a37-5e16-9ac6-b956929898b5
+	/// Units sold.
+	measure 'Units Sold' = SUM ( FactOrders[Quantity] )
+		formatString: #,##0
+		displayFolder: Orders
+		lineageTag: f00d3e92-59ed-5ba7-a013-34c1a3865c2d
+	/// Average order value.
+	measure AOV = DIVIDE ( [Total Revenue], [Orders] )
+		formatString: ₹#,##0
+		displayFolder: Orders
+		lineageTag: ad9ba5c2-5f37-5027-9d2a-6bb27c8f4176
+	/// Revenue minus product cost.
+	measure 'Gross Profit' = SUM ( FactOrders[GrossProfit] )
+		formatString: ₹#,##0
+		displayFolder: Profit
+		lineageTag: 72594013-8bb8-5faa-a7fe-f30c88613a8f
+	/// Gross profit as a share of revenue.
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Total Revenue] )
+		formatString: 0.0%
+		displayFolder: Profit
+		lineageTag: c0ac5cc1-fd1d-59db-b940-b65d313b182e
+	/// Product cost.
+	measure 'Total Cost' = SUM ( FactOrders[CostAmount] )
+		formatString: ₹#,##0
+		displayFolder: Profit
+		lineageTag: 7f7c8984-91ea-5bf4-9080-6e9526366aaa
+	/// Total discount given.
+	measure 'Discount Amount' = SUM ( FactOrders[DiscountAmount] )
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: 305e2923-c325-5157-a1b0-edff36a74e29
+	/// Discount as a share of gross sales.
+	measure 'Discount %' = DIVIDE ( [Discount Amount], [Total Revenue] + [Discount Amount] )
+		formatString: 0.0%
+		displayFolder: Revenue
+		lineageTag: 12ef275f-5543-5d93-9e9d-6271a7dfbdf9
+	/// Orders with at least one returned line.
+	measure 'Returned Orders' = CALCULATE ( DISTINCTCOUNT ( FactOrders[OrderID] ), FactOrders[IsReturned] = TRUE () )
+		formatString: #,##0
+		displayFolder: Returns
+		lineageTag: 8835c980-e5fa-5175-b9e0-928ece04ec4b
+	/// Share of orders returned.
+	measure 'Return Rate' = DIVIDE ( [Returned Orders], [Orders] )
+		formatString: 0.0%
+		displayFolder: Returns
+		lineageTag: f53f4e7b-7e2d-5ff3-9edd-370d1ac7440d
+	/// Distinct customers who ordered.
+	measure Customers = DISTINCTCOUNT ( FactOrders[CustomerKey] )
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: 3aede70c-1572-5ed6-bbcf-d1baaa7b1e12
+	/// Customers with more than one order in context.
+	measure 'Repeat Customers' = SUMX ( VALUES ( FactOrders[CustomerKey] ), IF ( CALCULATE ( DISTINCTCOUNT ( FactOrders[OrderID] ) ) > 1, 1, 0 ) )
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: 59070ae3-2ee6-5deb-9885-62322b90b968
+	/// Share of customers who ordered more than once.
+	measure 'Repeat Customer Rate' = DIVIDE ( [Repeat Customers], [Customers] )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: edab06f4-b5aa-5b99-9cae-66026bc4b012
+	/// Revenue per ordering customer.
+	measure 'Revenue per Customer' = DIVIDE ( [Total Revenue], [Customers] )
+		formatString: ₹#,##0
+		displayFolder: Customers
+		lineageTag: 3efa7ce9-a480-5007-a70e-b05a2bc9a203
+	/// Orders per ordering customer.
+	measure 'Orders per Customer' = DIVIDE ( [Orders], [Customers] )
+		formatString: 0.00
+		displayFolder: Customers
+		lineageTag: eb8d7904-fd72-59ad-b918-f234d047b0e6
+	/// Revenue in the previous month.
+	measure 'Revenue Previous Month' = CALCULATE ( [Total Revenue], DATEADD ( DimDate[Date], -1, MONTH ) )
+		formatString: ₹#,##0
+		displayFolder: Time Intelligence
+		lineageTag: 6935252e-52c6-5632-8d59-c8c60b93e4ac
+	/// Month-on-month revenue change.
+	measure 'Revenue MoM %' = DIVIDE ( [Total Revenue] - [Revenue Previous Month], [Revenue Previous Month] )
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 8cfc6bc4-73e3-5135-b7f0-07383c8e7703
+	/// Revenue in the same period last year.
+	measure 'Revenue Previous Year' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: ₹#,##0
+		displayFolder: Time Intelligence
+		lineageTag: 2c0892e4-96b4-5a65-ad0e-b6f03d1d58c0
+	/// Year-on-year revenue change.
+	measure 'Revenue YoY %' = DIVIDE ( [Total Revenue] - [Revenue Previous Year], [Revenue Previous Year] )
+		formatString: 0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 0c45e4c5-9783-52b4-959f-c511c207c13d
+	/// Sessions from channel traffic.
+	measure Sessions = SUM ( FactChannelTraffic[Sessions] )
+		formatString: #,##0
+		displayFolder: Marketing
+		lineageTag: 25c6225f-58e1-5211-838f-cf71e4c48753
+	/// Add-to-carts per session.
+	measure 'Add to Cart Rate' = DIVIDE ( SUM ( FactChannelTraffic[AddToCarts] ), [Sessions] )
+		formatString: 0.0%
+		displayFolder: Marketing
+		lineageTag: 52801418-a074-5426-ad55-cf99e0d6e1b5
+	/// Checkouts per session.
+	measure 'Checkout Rate' = DIVIDE ( SUM ( FactChannelTraffic[Checkouts] ), [Sessions] )
+		formatString: 0.0%
+		displayFolder: Marketing
+		lineageTag: a7cd00fd-48f1-5ab4-8421-1eef7bff5363
+	/// Orders per session. Proxy: orders and sessions are aggregated separately.
+	measure 'Conversion Rate' = DIVIDE ( [Orders], [Sessions] )
+		formatString: 0.0%
+		displayFolder: Marketing
+		lineageTag: 8b1a25ad-1da0-5a71-adff-df29af58a487
+	/// Channel marketing spend.
+	measure 'Marketing Spend' = SUM ( FactChannelTraffic[MarketingSpend] )
+		formatString: ₹#,##0
+		displayFolder: Marketing
+		lineageTag: d90e6e4f-e6c5-5f20-bd5e-2c5b793c4900
+	/// Revenue per rupee of marketing spend.
+	measure ROAS = DIVIDE ( [Total Revenue], [Marketing Spend] )
+		formatString: 0.00
+		displayFolder: Marketing
+		lineageTag: 3bbdb469-7cd7-5d28-ab1d-fc0d582c8dc3
+	/// Marketing spend per ordering customer. Proxy, not new-customer CAC.
+	measure 'CAC Proxy' = DIVIDE ( [Marketing Spend], [Customers] )
+		formatString: ₹#,##0
+		displayFolder: Marketing
+		lineageTag: 03b5cd62-d5d8-51f7-ad30-231dd8acf89a
+	/// Average delivery time in days.
+	measure 'Avg Delivery Days' = AVERAGE ( FactOrders[DeliveryDays] )
+		formatString: 0.0
+		displayFolder: Operations
+		lineageTag: 05d96c4a-9e13-5525-a4f4-c0868fc068bd
+	/// Share of order lines delivered within 5 days.
+	measure 'On-Time Delivery %' = DIVIDE ( CALCULATE ( COUNTROWS ( FactOrders ), FactOrders[DeliveryDays] <= 5 ), COUNTROWS ( FactOrders ) )
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 010c16fb-1874-5ba7-a92d-07933f720591
+	/// Shipping cost charged on orders.
+	measure 'Shipping Cost' = SUM ( FactOrders[ShippingCost] )
+		formatString: ₹#,##0
+		displayFolder: Operations
+		lineageTag: 59216e5f-e4aa-5e28-821a-8a42c83ad339
+	/// Revenue of the best-selling product in context.
+	measure 'Top Product Revenue' = MAXX ( VALUES ( DimProduct[ProductName] ), [Total Revenue] )
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: 0237c75a-5173-5e7c-8e92-4696ba834abb
+	/// Revenue of the best-selling category in context.
+	measure 'Top Category Revenue' = MAXX ( VALUES ( DimProduct[Category] ), [Total Revenue] )
+		formatString: ₹#,##0
+		displayFolder: Revenue
+		lineageTag: d5f8791a-8abb-5d1c-9ee6-f18ea83f2bb0
+	/// Share of total revenue across product, channel and geography.
+	measure 'Revenue Share %' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( DimProduct ), ALL ( DimChannel ), ALL ( DimGeography ) ) )
+		formatString: 0.0%
+		displayFolder: Revenue
+		lineageTag: 43f2d015-ff63-529e-b23e-1785045d4991
+	column OrderLineKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 10905f02-9db3-555b-a1b4-d3a8bc4793da
+		summarizeBy: none
+		sourceColumn: OrderLineKey
+		annotation SummarizationSetBy = Automatic
+	column OrderID
+		dataType: string
+		lineageTag: a679c94e-4811-5711-951a-4e8f46730aaf
+		summarizeBy: none
+		sourceColumn: OrderID
+		annotation SummarizationSetBy = Automatic
+	column OrderDateKey
+		dataType: int64
+		isHidden
+		lineageTag: 6a3f1fda-7358-578a-b0e5-43ffbf4b4ea4
+		summarizeBy: none
+		sourceColumn: OrderDateKey
+		annotation SummarizationSetBy = Automatic
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 9004f000-5010-5e3e-858a-74126a4c7970
+		summarizeBy: none
+		sourceColumn: ProductKey
+		annotation SummarizationSetBy = Automatic
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: a3c8151b-1ba8-51da-b650-2f0efd5a1fbf
+		summarizeBy: none
+		sourceColumn: CustomerKey
+		annotation SummarizationSetBy = Automatic
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 879aee05-c5ef-557d-beda-b6cf6e043f8a
+		summarizeBy: none
+		sourceColumn: ChannelKey
+		annotation SummarizationSetBy = Automatic
+	column GeographyKey
+		dataType: int64
+		isHidden
+		lineageTag: 720d5cfb-3094-5b82-b5c9-48dd6cda2810
+		summarizeBy: none
+		sourceColumn: GeographyKey
+		annotation SummarizationSetBy = Automatic
+	column Quantity
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e1e5faff-cc97-5540-81c6-e0c2cac93b97
+		summarizeBy: none
+		sourceColumn: Quantity
+		annotation SummarizationSetBy = Automatic
+	column UnitPrice
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: 90284da8-3304-508f-8adf-341d1dccbaf6
+		summarizeBy: none
+		sourceColumn: UnitPrice
+		annotation SummarizationSetBy = Automatic
+	column DiscountAmount
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: effad8bc-f1ae-5afd-a364-a79161ecfa7d
+		summarizeBy: none
+		sourceColumn: DiscountAmount
+		annotation SummarizationSetBy = Automatic
+	column Revenue
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: 62803063-0c83-518f-8233-cf3962894627
+		summarizeBy: none
+		sourceColumn: Revenue
+		annotation SummarizationSetBy = Automatic
+	column CostAmount
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: f5632390-ee6c-54d6-ae35-4bb3d2620cb9
+		summarizeBy: none
+		sourceColumn: CostAmount
+		annotation SummarizationSetBy = Automatic
+	column GrossProfit
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: 5ee4917e-1d03-51dd-87f2-ca113fc61122
+		summarizeBy: none
+		sourceColumn: GrossProfit
+		annotation SummarizationSetBy = Automatic
+	column ShippingCost
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: 416278d6-2556-588a-a879-20fd19afe6c5
+		summarizeBy: none
+		sourceColumn: ShippingCost
+		annotation SummarizationSetBy = Automatic
+	column MarketingCost
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: 8ede3278-ade7-5f50-bec4-a0f5bc7c81bb
+		summarizeBy: none
+		sourceColumn: MarketingCost
+		annotation SummarizationSetBy = Automatic
+	column DeliveryDays
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 9dc56971-b4ed-5d51-a4cf-d39fcdac29c5
+		summarizeBy: none
+		sourceColumn: DeliveryDays
+		annotation SummarizationSetBy = Automatic
+	column IsReturned
+		dataType: boolean
+		lineageTag: 426cf276-a8d9-590b-8b77-2e2ee53a84e5
+		summarizeBy: none
+		sourceColumn: IsReturned
+		annotation SummarizationSetBy = Automatic
+	column ReturnReason
+		dataType: string
+		lineageTag: 6d07fb63-9023-5d7a-80ce-ca547000bfa9
+		summarizeBy: none
+		sourceColumn: ReturnReason
+		annotation SummarizationSetBy = Automatic
+	column PaymentMethod
+		dataType: string
+		lineageTag: a15a92c3-8fdc-51cd-86bd-fc0e6ce7f0e7
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+		annotation SummarizationSetBy = Automatic
+	column OrderStatus
+		dataType: string
+		lineageTag: 6bf6ef2c-aa7a-5957-8984-357869706eb4
+		summarizeBy: none
+		sourceColumn: OrderStatus
+		annotation SummarizationSetBy = Automatic
+	partition FactOrders = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document ( File.Contents ( DataFolder & "\fact_orders.csv" ), [ Delimiter = ",", Columns = 20, Encoding = 65001, QuoteStyle = QuoteStyle.None ] ),
+				PromotedHeaders = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+				Typed = Table.TransformColumnTypes ( PromotedHeaders, { {"OrderLineKey", Int64.Type},{"OrderID", type text},{"OrderDateKey", Int64.Type},{"ProductKey", Int64.Type},{"CustomerKey", Int64.Type},{"ChannelKey", Int64.Type},{"GeographyKey", Int64.Type},{"Quantity", Int64.Type},{"UnitPrice", type number},{"DiscountAmount", type number},{"Revenue", type number},{"CostAmount", type number},{"GrossProfit", type number},{"ShippingCost", type number},{"MarketingCost", type number},{"DeliveryDays", Int64.Type},{"IsReturned", type logical},{"ReturnReason", type text},{"PaymentMethod", type text},{"OrderStatus", type text} } )
+			in
+				Typed

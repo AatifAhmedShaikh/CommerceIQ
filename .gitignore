@@ -1,0 +1,11 @@
+# Power BI local cache and settings — never commit these
+**/.pbi/
+*.abf
+cache.abf
+localSettings.json
+editorSettings.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/

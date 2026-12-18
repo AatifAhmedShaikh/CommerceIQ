@@ -1,0 +1,122 @@
+table DimDate
+	lineageTag: a570e37c-b7ff-58c3-bba3-1f122e4929dc
+	dataCategory: Time
+	column DateKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 9ba992f6-0604-5004-bb2a-57d9a067e5b5
+		summarizeBy: none
+		sourceColumn: DateKey
+		annotation SummarizationSetBy = Automatic
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 229cdbe9-5cb3-53e9-a660-8ca9e25987eb
+		summarizeBy: none
+		sourceColumn: Date
+		annotation SummarizationSetBy = Automatic
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d4d61ca8-2e78-5886-9c11-9e56c9b2c7a5
+		summarizeBy: none
+		sourceColumn: Year
+		annotation SummarizationSetBy = Automatic
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 59002563-354a-59a6-ac06-ea02145672f8
+		summarizeBy: none
+		sourceColumn: Quarter
+		annotation SummarizationSetBy = Automatic
+	column QuarterLabel
+		dataType: string
+		lineageTag: 069a6fe0-a486-510a-9bb7-483bfcf78807
+		summarizeBy: none
+		sourceColumn: QuarterLabel
+		annotation SummarizationSetBy = Automatic
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: ef7eda4a-8f59-51fc-a45f-dc31f47bc9d5
+		summarizeBy: none
+		sourceColumn: Month
+		annotation SummarizationSetBy = Automatic
+	column MonthName
+		dataType: string
+		lineageTag: 9ad06059-4a22-55fa-912f-fdc14ed835b7
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+		annotation SummarizationSetBy = Automatic
+	column MonthYear
+		dataType: string
+		lineageTag: c308ecdb-03a4-5388-b399-e823585f767b
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: YearMonthSort
+		annotation SummarizationSetBy = Automatic
+	column YearMonthSort
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: fa80c56c-fe94-5cd4-be7a-3db7ccda375c
+		summarizeBy: none
+		sourceColumn: YearMonthSort
+		annotation SummarizationSetBy = Automatic
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a17ad4d-67db-53c2-b675-1f56782e893a
+		summarizeBy: none
+		sourceColumn: WeekOfYear
+		annotation SummarizationSetBy = Automatic
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 366a45bc-49c2-5590-a252-eee9bcc0c48e
+		summarizeBy: none
+		sourceColumn: Day
+		annotation SummarizationSetBy = Automatic
+	column DayName
+		dataType: string
+		lineageTag: edd3c5f7-3de3-510e-832a-a6fc308b51a6
+		summarizeBy: none
+		sourceColumn: DayName
+		annotation SummarizationSetBy = Automatic
+	column IsWeekend
+		dataType: boolean
+		lineageTag: 7d84fb8c-6b17-583a-9cb6-71227e74d5b0
+		summarizeBy: none
+		sourceColumn: IsWeekend
+		annotation SummarizationSetBy = Automatic
+	column FiscalYear
+		dataType: string
+		lineageTag: 3d0b5c72-f90b-58dc-b7b6-c1659de7c2d1
+		summarizeBy: none
+		sourceColumn: FiscalYear
+		annotation SummarizationSetBy = Automatic
+	hierarchy Calendar
+		lineageTag: fcf0d8b0-4050-5d82-bc07-8f8b8a117c1e
+		level Year
+			lineageTag: 2d9e722a-ec4b-5fb8-91dc-cc7f4b9a2cf2
+			column: Year
+		level QuarterLabel
+			lineageTag: 930272f6-67ac-5f09-b86f-59f9d17a7d25
+			column: QuarterLabel
+		level MonthName
+			lineageTag: 84fc3a8f-8273-5abe-9e49-8e5d2a11ed4c
+			column: MonthName
+		level Date
+			lineageTag: b679aa82-1c47-5a1b-91e8-c172fc5aac79
+			column: Date
+	partition DimDate = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document ( File.Contents ( DataFolder & "\dim_date.csv" ), [ Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.None ] ),
+				PromotedHeaders = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+				Typed = Table.TransformColumnTypes ( PromotedHeaders, { {"DateKey", Int64.Type},{"Date", type date},{"Year", Int64.Type},{"Quarter", Int64.Type},{"QuarterLabel", type text},{"Month", Int64.Type},{"MonthName", type text},{"MonthYear", type text},{"YearMonthSort", Int64.Type},{"WeekOfYear", Int64.Type},{"Day", Int64.Type},{"DayName", type text},{"IsWeekend", type logical},{"FiscalYear", type text} } )
+			in
+				Typed

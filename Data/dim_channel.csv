@@ -1,0 +1,6 @@
+ChannelKey,ChannelName,ChannelGroup,IsPaid
+1,Website,Owned,false
+2,Mobile App,Owned,false
+3,Marketplace,Partner,true
+4,Social Commerce,Paid,true
+5,Email Campaign,Owned,false

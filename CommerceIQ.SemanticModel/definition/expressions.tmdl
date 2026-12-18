@@ -1,0 +1,2 @@
+expression DataFolder = "C:\CommerceIQ\Data" meta [ IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true ]
+	lineageTag: 2049d439-466c-5a7b-8a73-a1f36103f4cf

@@ -1,0 +1,27 @@
+relationship a6d79411-91fc-5750-a0a2-7a800e2d5893
+	fromColumn: FactOrders.OrderDateKey
+	toColumn: DimDate.DateKey
+
+relationship 561fef8f-e10d-56bd-989a-73962846ac1f
+	fromColumn: FactOrders.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship 7c23e75c-855e-59ea-abb4-7d4c31831c4d
+	fromColumn: FactOrders.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship bcefb365-bebb-51ce-90eb-c82b651061d9
+	fromColumn: FactOrders.ChannelKey
+	toColumn: DimChannel.ChannelKey
+
+relationship 4db0587f-810f-5436-9b48-d083779f1773
+	fromColumn: FactOrders.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship 2acaa600-43ce-503c-901b-174bd5f9ddf7
+	fromColumn: FactChannelTraffic.MonthDateKey
+	toColumn: DimDate.DateKey
+
+relationship e5ad996e-676f-5b96-9f82-abeea08176c6
+	fromColumn: FactChannelTraffic.ChannelKey
+	toColumn: DimChannel.ChannelKey

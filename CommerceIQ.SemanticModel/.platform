@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CommerceIQ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14a56c10-65af-5b70-a237-59ec7dee00de"
+  }
+}

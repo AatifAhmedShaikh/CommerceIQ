@@ -1,0 +1,57 @@
+table DimCustomer
+	lineageTag: 29c6ff46-d4ef-5e8d-a2ab-1e999d0aded9
+	column CustomerKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 9275e6a7-d813-5ef6-acb9-cecc78a5e3f5
+		summarizeBy: none
+		sourceColumn: CustomerKey
+		annotation SummarizationSetBy = Automatic
+	column CustomerName
+		dataType: string
+		lineageTag: b64e7c2a-2377-517c-8ec8-4cf4c0115970
+		summarizeBy: none
+		sourceColumn: CustomerName
+		annotation SummarizationSetBy = Automatic
+	column Segment
+		dataType: string
+		lineageTag: 70a88a39-90e5-5391-8302-d76a46d74f30
+		summarizeBy: none
+		sourceColumn: Segment
+		annotation SummarizationSetBy = Automatic
+	column Gender
+		dataType: string
+		lineageTag: 1c058cfa-68ce-5455-b865-c0c19d9d08a8
+		summarizeBy: none
+		sourceColumn: Gender
+		annotation SummarizationSetBy = Automatic
+	column AgeGroup
+		dataType: string
+		lineageTag: cdbe9cb1-60b0-57ca-a7d9-1709d373538d
+		summarizeBy: none
+		sourceColumn: AgeGroup
+		annotation SummarizationSetBy = Automatic
+	column SignupDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0eda855d-79cc-5189-ad85-aa03580cf39e
+		summarizeBy: none
+		sourceColumn: SignupDate
+		annotation SummarizationSetBy = Automatic
+	column GeographyKey
+		dataType: int64
+		isHidden
+		lineageTag: 99f13ec3-2424-53da-affb-c9b00c7c6dde
+		summarizeBy: none
+		sourceColumn: GeographyKey
+		annotation SummarizationSetBy = Automatic
+	partition DimCustomer = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document ( File.Contents ( DataFolder & "\dim_customer.csv" ), [ Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None ] ),
+				PromotedHeaders = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+				Typed = Table.TransformColumnTypes ( PromotedHeaders, { {"CustomerKey", Int64.Type},{"CustomerName", type text},{"Segment", type text},{"Gender", type text},{"AgeGroup", type text},{"SignupDate", type date},{"GeographyKey", Int64.Type} } )
+			in
+				Typed

@@ -1,0 +1,61 @@
+ProductKey,ProductName,Category,Subcategory,Brand,ListPrice,UnitCost
+1,Wireless Earbuds,Electronics,Audio,NorthPeak,2499,1619.07
+2,Bluetooth Speaker,Electronics,Audio,VoltEdge,3499,2338.42
+3,Smart Watch,Electronics,Wearables,UrbanNest,5999,3387.29
+4,Mechanical Keyboard,Electronics,Accessories,TrailFox,4299,2817.31
+5,USB-C Hub,Electronics,Accessories,LoomCraft,1899,1020.5
+6,Noise-Cancelling Headphones,Electronics,Audio,UrbanNest,8999,4736.68
+7,Fitness Band,Electronics,Wearables,TrailFox,2999,1690.62
+8,Webcam HD,Electronics,Accessories,TrailFox,2799,1792.49
+9,Power Bank 20000mAh,Electronics,Accessories,TrailFox,1599,895.07
+10,Tablet Stand,Electronics,Accessories,PureGlow,999,603.3
+11,Running Shoes,Fashion,Footwear,NorthPeak,3999,2550.77
+12,Cotton T-Shirt,Fashion,Apparel,Kavya,899,603.91
+13,Denim Jacket,Fashion,Apparel,FitCore,2499,1648.41
+14,Sneakers,Fashion,Footwear,VoltEdge,3499,2013.93
+15,Analog Watch,Fashion,Accessories,FitCore,2999,2133.62
+16,Backpack,Fashion,Bags,LoomCraft,1799,972.26
+17,Sunglasses,Fashion,Accessories,FitCore,1499,808.48
+18,Hoodie,Fashion,Apparel,NorthPeak,1699,1088.63
+19,Formal Shirt,Fashion,Apparel,TrailFox,1599,1064.85
+20,Wallet,Fashion,Accessories,LoomCraft,999,544.42
+21,Air Fryer,Home & Kitchen,Appliances,CasaLiving,7499,4017.66
+22,Mixer Grinder,Home & Kitchen,Appliances,InkWell,4499,3085.78
+23,Ceramic Dinner Set,Home & Kitchen,Kitchen,FitCore,2199,1532.9
+24,LED Desk Lamp,Home & Kitchen,Lighting,UrbanNest,1299,825.48
+25,Storage Boxes Set,Home & Kitchen,Organisation,VoltEdge,899,475.72
+26,Non-Stick Cookware Set,Home & Kitchen,Kitchen,UrbanNest,3299,2225.55
+27,Electric Kettle,Home & Kitchen,Appliances,UrbanNest,1499,1035.9
+28,Cotton Bedsheet,Home & Kitchen,Bedding,PureGlow,1199,714.63
+29,Water Bottle Steel,Home & Kitchen,Kitchen,FitCore,699,452.35
+30,Vacuum Cleaner,Home & Kitchen,Appliances,FitCore,8999,4972.22
+31,Vitamin C Serum,Beauty,Skincare,CasaLiving,799,448.96
+32,Sunscreen SPF 50,Beauty,Skincare,UrbanNest,549,362.54
+33,Hair Dryer,Beauty,Hair Care,Kavya,1999,1283.01
+34,Matte Lipstick,Beauty,Makeup,VoltEdge,499,312.79
+35,Beard Trimmer,Beauty,Grooming,LoomCraft,1699,939.0
+36,Moisturiser,Beauty,Skincare,TrailFox,649,372.52
+37,Perfume 100ml,Beauty,Fragrance,FitCore,1799,1014.5
+38,Shampoo,Beauty,Hair Care,NorthPeak,399,274.74
+39,Face Wash,Beauty,Skincare,NorthPeak,349,197.47
+40,Nail Polish Set,Beauty,Makeup,LoomCraft,599,407.92
+41,Yoga Mat,Sports,Fitness,VoltEdge,999,572.97
+42,Dumbbell Pair 10kg,Sports,Fitness,InkWell,2499,1755.87
+43,Cricket Bat,Sports,Outdoor,FitCore,2999,2085.13
+44,Football,Sports,Outdoor,PureGlow,899,505.71
+45,Resistance Bands,Sports,Fitness,PureGlow,599,358.88
+46,Cycling Helmet,Sports,Cycling,Kavya,1799,986.89
+47,Badminton Racket,Sports,Outdoor,TrailFox,1499,853.42
+48,Gym Gloves,Sports,Fitness,InkWell,499,313.27
+49,Skipping Rope,Sports,Fitness,InkWell,349,211.38
+50,Trekking Shoes,Sports,Outdoor,VoltEdge,3299,1979.0
+51,Data Analytics Handbook,Books & Stationery,Books,Kavya,899,646.8
+52,Notebook Pack,Books & Stationery,Stationery,UrbanNest,399,248.14
+53,Gel Pens Set,Books & Stationery,Stationery,UrbanNest,249,167.12
+54,Business Strategy Book,Books & Stationery,Books,Kavya,699,384.85
+55,Planner 2025,Books & Stationery,Stationery,LoomCraft,549,372.45
+56,Python Programming Book,Books & Stationery,Books,LoomCraft,999,638.64
+57,Sketchbook,Books & Stationery,Stationery,PureGlow,449,267.75
+58,Self-Help Bestseller,Books & Stationery,Books,TrailFox,399,249.7
+59,Desk Organiser,Books & Stationery,Stationery,NorthPeak,799,553.03
+60,Highlighters Set,Books & Stationery,Stationery,UrbanNest,299,196.16

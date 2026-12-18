@@ -1,0 +1,8 @@
+*.tmdl text eol=lf
+*.json text eol=lf
+*.pbir text eol=lf
+*.pbism text eol=lf
+*.pbip text eol=lf
+*.csv text eol=lf
+*.sql text eol=lf
+*.md text eol=lf

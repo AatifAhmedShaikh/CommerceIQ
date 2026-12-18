@@ -1,0 +1,68 @@
+table DimProduct
+	lineageTag: 84922e20-3158-52bb-a31d-cad276608b9a
+	column ProductKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 08c64f7f-01cc-54b6-9b9f-2c9b170929eb
+		summarizeBy: none
+		sourceColumn: ProductKey
+		annotation SummarizationSetBy = Automatic
+	column ProductName
+		dataType: string
+		lineageTag: 82c51d37-39c1-58d7-afec-c1c18c0bbd20
+		summarizeBy: none
+		sourceColumn: ProductName
+		annotation SummarizationSetBy = Automatic
+	column Category
+		dataType: string
+		lineageTag: 2cb39f60-22d4-505c-b262-2d9bb927ebb3
+		summarizeBy: none
+		sourceColumn: Category
+		annotation SummarizationSetBy = Automatic
+	column Subcategory
+		dataType: string
+		lineageTag: 2edca77d-0c3d-51f3-af0d-950ada5c0cc5
+		summarizeBy: none
+		sourceColumn: Subcategory
+		annotation SummarizationSetBy = Automatic
+	column Brand
+		dataType: string
+		lineageTag: 155f83da-4a52-5116-8b34-c12adeb91f26
+		summarizeBy: none
+		sourceColumn: Brand
+		annotation SummarizationSetBy = Automatic
+	column ListPrice
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: c7b7b0ba-f16e-55ed-9496-5827cfad43c3
+		summarizeBy: none
+		sourceColumn: ListPrice
+		annotation SummarizationSetBy = Automatic
+	column UnitCost
+		dataType: decimal
+		formatString: ₹#,##0
+		lineageTag: cdbefe25-f5ee-559d-bcc6-a5b7f4c59cb9
+		summarizeBy: none
+		sourceColumn: UnitCost
+		annotation SummarizationSetBy = Automatic
+	hierarchy 'Product Hierarchy'
+		lineageTag: 6a5fda60-1ade-53fb-b6d7-80ad45315827
+		level Category
+			lineageTag: bd94120a-d220-51e9-bae2-7cd1e72b26f1
+			column: Category
+		level Subcategory
+			lineageTag: 91de6fe1-a80d-5ab5-a607-1906ba371863
+			column: Subcategory
+		level ProductName
+			lineageTag: bdfeb4d2-a7a0-581c-becd-d5a11b15b870
+			column: ProductName
+	partition DimProduct = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document ( File.Contents ( DataFolder & "\dim_product.csv" ), [ Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None ] ),
+				PromotedHeaders = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+				Typed = Table.TransformColumnTypes ( PromotedHeaders, { {"ProductKey", Int64.Type},{"ProductName", type text},{"Category", type text},{"Subcategory", type text},{"Brand", type text},{"ListPrice", type number},{"UnitCost", type number} } )
+			in
+				Typed
